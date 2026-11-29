@@ -2,7 +2,7 @@ name: Heartbeat
 
 # GitHub's own cron is best effort: on this account "hourly" schedules really run every 4–9 hours.
 # This workflow keeps a true hourly beat without any key or external service:
-#   1. start "Update data" with the tasks due this hour (same timetable as its own cron lines),
+#   1. start "Update data" with the tasks due this hour (the only scheduler of that workflow),
 #   2. wait until the next hh:13 UTC,
 #   3. start itself again (a workflow_dispatch sent with GITHUB_TOKEN does start a new run).
 # If the chain ever breaks (a failed or dropped run), the schedule below restarts it within a few hours,

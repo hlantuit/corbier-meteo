@@ -3,17 +3,12 @@ name: Update data
 # All live forecasts are fetched by the visitor's browser (and again every 30 minutes while the page
 # stays open). This workflow refreshes what is baked into data/ (AI bulletin, archive, satellite image,
 # verification, map vectors, multi-system seasonal forecast) and commits it; GitHub Pages then
-# republishes the site. Scheduled runs are free for a public repository; the hourly commits also keep
-# GitHub from pausing the schedule after 60 days without activity.
+# republishes the site. Runs are free for a public repository.
+# Started only by heartbeat.yml (hourly, with the tasks due that hour: hourly bulletin + resort; 05 & 17 UTC
+# archive; 11 & 15 UTC Sentinel-2; Mon/Thu 03 UTC verification; Sun 02 UTC snowpack calibration; 2nd of the
+# month vectors; 14th seasonal) or by hand. Its former cron lines fired at the same minute as the heartbeat and
+# the second run's commit then collided with the first one's (failed run of 29 Nov 2026, 19:13 UTC).
 on:
-  schedule:
-    - cron: '13 * * * *'      # hourly: resort report + AI-written bulletin (off the busy top of the hour)
-    - cron: '17 5,17 * * *'   # twice a day: archive + Météo-France snow depth
-    - cron: '43 11,15 * * *'  # twice a day: Sentinel-2 image (after the late-morning overpass)
-    - cron: '41 3 * * 1,4'    # Mondays and Thursdays: model verification
-    - cron: '23 2 * * 0'      # Sundays: snowpack calibration over past winters (Météo-France snow depths)
-    - cron: '29 4 2 * *'      # 2nd of each month: buildings, lifts, pistes
-    - cron: '11 6 14 * *'     # 14th of each month: C3S multi-system seasonal forecast
   workflow_dispatch:
     inputs:
       what:
@@ -45,17 +40,7 @@ jobs:
         id: plan
         run: |
           W="${{ github.event.inputs.what }}"
-          S="${{ github.event.schedule }}"
-          [ -z "$W" ] && case "$S" in
-            '13 * * * *') W=bulletin ;;
-            '17 5,17 * * *') W=climate ;;
-            '43 11,15 * * *') W=snow ;;
-            '41 3 * * 1,4') W=verification ;;
-            '23 2 * * 0') W=snowcal ;;
-            '29 4 2 * *') W=vectors ;;
-            '11 6 14 * *') W=seasonal ;;
-          esac
-          echo "what=$W" >> "$GITHUB_OUTPUT"
+          echo "what=${W:-bulletin}" >> "$GITHUB_OUTPUT"
           echo "Running: $W"
 
       - name: Archive and snow depth (each resort at its own base elevation)
@@ -122,5 +107,10 @@ jobs:
           git add data
           if git diff --cached --quiet; then echo "No changes"; exit 0; fi
           git commit -m "Update data (${{ steps.plan.outputs.what }})"
-          git pull --rebase --autostash
-          git push
+          # if another commit touched the same data file meanwhile, this run's fresher file wins
+          # (in a rebase, "theirs" is the commit being replayed); retry once if the push races
+          for i in 1 2 3; do
+            git pull --rebase -X theirs && git push && exit 0
+            git rebase --abort 2>/dev/null; sleep 10
+          done
+          exit 1

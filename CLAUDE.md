@@ -218,8 +218,9 @@ GitHub's cron is best effort: on this account "hourly" schedules really fire eve
 and this repo had no scheduled run at all in its first 7 h. So **`.github/workflows/heartbeat.yml`** drives the real
 timetable: it dispatches `update-data.yml` with the tasks due this hour (same table as the cron lines), sleeps to
 the next hh:13 UTC, then dispatches itself (GITHUB_TOKEN may send workflow_dispatch). Its own cron `37 */6 * * *`
-restarts a broken chain; concurrency group `heartbeat` keeps one chain. The cron lines in update-data.yml stay as a
-backup (duplicate runs are harmless). If data stop updating: Actions → Heartbeat → Run workflow.
+restarts a broken chain; concurrency group `heartbeat` keeps one chain. update-data.yml has no cron any more
+(29 Nov 2026): its lines fired at the same minute as the heartbeat and the duplicate run's commit collided; its
+Commit step now rebases with `-X theirs` and retries. If data stop updating: Actions → Heartbeat → Run workflow.
 No local scheduled task is needed (the old Windows task "corbier-meteo publish" was disabled on 27 Nov 2026).
 
 ## Testing
