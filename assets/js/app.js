@@ -420,11 +420,14 @@ const loadImg = src => new Promise((res, rej) => { const im = new Image(); im.re
 const parisParts = ms => { const p = new Intl.DateTimeFormat('en-GB', { timeZone: 'Europe/Paris', hourCycle: 'h23', year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit' }).formatToParts(new Date(ms)); const g = k => p.find(x => x.type === k).value; return { y: g('year'), m: g('month'), d: g('day'), H: g('hour'), M: g('minute') }; };
 async function latestStill(cam, size) {
   if (cam.thumb) { const im = await loadImg(`${cam.thumb}?t=${Math.floor(Date.now() / 60e3)}`); return { src: im.src, time: Date.now() }; }
-  // newest capture slots first, over the last 4 hours
+  // newest capture slots first, over the last 4 hours. Skaping shifts a camera's capture minute now and then
+  // (Le Corbier's panorama went from :01/:31 to :00/:30 in Nov 2026), so minutes 0 and 1 past each step are
+  // tried as well as the configured offset.
+  const offs = new Set([cam.offset, 0, 1]);
   const t0 = Math.floor(Date.now() / 60e3) * 60e3; const slots = [];
-  for (let k = 0; k <= 240 && slots.length < 12; k++) {
+  for (let k = 0; k <= 240 && slots.length < 16; k++) {
     const t = t0 - k * 60e3; const q = parisParts(t);
-    if ((+q.M - cam.offset) % cam.step === 0) slots.push({ t, url: `${SKAPING_S3}${cam.path}/${q.y}/${q.m}/${q.d}/${size}/${q.H}-${q.M}.jpg` });
+    if ([...offs].some(o => (((+q.M - o) % cam.step) + cam.step) % cam.step === 0)) slots.push({ t, url: `${SKAPING_S3}${cam.path}/${q.y}/${q.m}/${q.d}/${size}/${q.H}-${q.M}.jpg` });
   }
   for (const s of slots) { try { await loadImg(s.url); return { src: s.url, time: s.t }; } catch (e) { /* not uploaded yet: try the previous slot */ } }
   throw new Error('no recent image');
