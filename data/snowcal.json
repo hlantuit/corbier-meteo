@@ -1,5 +1,5 @@
 {
- "generated": "2026-11-27T08:47:30.535Z",
+ "generated": "2026-11-29T02:29:44.095Z",
  "used": true,
  "verdict": "calibrated constants beat the hand-set ones out of sample",
  "params": {
@@ -7,9 +7,9 @@
   "dT": 0.125,
   "grad": 0,
   "ddfW": 0.1,
-  "ddfS": 4.75,
-  "twMid": -0.188,
-  "tauCold": 183.75,
+  "ddfS": 4.875,
+  "twMid": -0.156,
+  "tauCold": 180,
   "rhoCold": 345
  },
  "defaults": {
@@ -122,7 +122,7 @@
   },
   {
    "winter": "2026-27",
-   "observations": 278,
+   "observations": 283,
    "stations": 5
   }
  ],
@@ -143,20 +143,20 @@
     "n": 1027,
     "free": {
      "default": 21.4,
-     "calibrated": 12.5
+     "calibrated": 12.6
     },
     "live": {
      "default": 10.4,
-     "calibrated": 8.6
+     "calibrated": 8.7
     },
     "params": {
-     "k": 1.113,
-     "dT": 0.188,
+     "k": 1.125,
+     "dT": 0.25,
      "grad": 0,
      "ddfW": 0.1,
-     "ddfS": 4.75,
+     "ddfS": 4.625,
      "twMid": -0.375,
-     "tauCold": 183.75,
+     "tauCold": 180,
      "rhoCold": 372.5
     }
    },
@@ -165,20 +165,20 @@
     "n": 1625,
     "free": {
      "default": 19,
-     "calibrated": 21.1
+     "calibrated": 21.5
     },
     "live": {
      "default": 11.8,
-     "calibrated": 11.8
+     "calibrated": 11.7
     },
     "params": {
-     "k": 1.137,
+     "k": 1.15,
      "dT": 0,
      "grad": 0.138,
-     "ddfW": 0.1,
+     "ddfW": 0.188,
      "ddfS": 6,
-     "twMid": -0.219,
-     "tauCold": 131.25,
+     "twMid": -0.156,
+     "tauCold": 123.75,
      "rhoCold": 372.5
     }
    },
@@ -187,20 +187,20 @@
     "n": 1614,
     "free": {
      "default": 16.8,
-     "calibrated": 13.3
+     "calibrated": 12.4
     },
     "live": {
      "default": 11.3,
-     "calibrated": 11.7
+     "calibrated": 11.6
     },
     "params": {
-     "k": 1.038,
-     "dT": -0.063,
+     "k": 1.063,
+     "dT": 0,
      "grad": 0,
-     "ddfW": 0.25,
-     "ddfS": 5,
-     "twMid": 0.156,
-     "tauCold": 202.5,
+     "ddfW": 0.1,
+     "ddfS": 4.875,
+     "twMid": -0.219,
+     "tauCold": 198.75,
      "rhoCold": 345
     }
    },
@@ -228,14 +228,14 @@
    },
    {
     "winter": "2026-27",
-    "n": 278,
+    "n": 283,
     "free": {
-     "default": 3.4,
-     "calibrated": 3.3
+     "default": 3.6,
+     "calibrated": 3.7
     },
     "live": {
-     "default": 2.6,
-     "calibrated": 2.6
+     "default": 3.1,
+     "calibrated": 3.1
     },
     "params": {
      "k": 1.063,
@@ -260,8 +260,8 @@
      "name": "Le Corbier",
      "z": 1585,
      "n": 106,
-     "rmse": 14.6,
-     "bias": -11.3
+     "rmse": 14.5,
+     "bias": -11.2
     },
     {
      "id": "73242003",
@@ -276,7 +276,7 @@
      "name": "Saint-Sorlin-d'Arves",
      "z": 1694,
      "n": 218,
-     "rmse": 7.1,
+     "rmse": 7,
      "bias": -2.5
     },
     {
@@ -284,7 +284,7 @@
      "name": "Saint-Sorlin 2 090 m",
      "z": 2090,
      "n": 122,
-     "rmse": 19,
+     "rmse": 19.1,
      "bias": -15.7
     },
     {
@@ -300,15 +300,15 @@
      "name": "Valmeinier",
      "z": 1788,
      "n": 131,
-     "rmse": 9,
-     "bias": 1.2
+     "rmse": 8.8,
+     "bias": 1.1
     },
     {
      "id": "73257001",
      "name": "Saint-Martin-de-Belleville",
      "z": 1443,
      "n": 218,
-     "rmse": 6.5,
+     "rmse": 6.4,
      "bias": -3.2
     }
    ]
@@ -321,8 +321,8 @@
      "name": "Le Corbier",
      "z": 1585,
      "n": 106,
-     "rmse": 8.5,
-     "bias": -3.6
+     "rmse": 8.3,
+     "bias": -3.5
     },
     {
      "id": "73242003",
@@ -337,7 +337,7 @@
      "name": "Saint-Sorlin-d'Arves",
      "z": 1694,
      "n": 258,
-     "rmse": 5.2,
+     "rmse": 5.1,
      "bias": 0.3
     },
     {
@@ -345,8 +345,8 @@
      "name": "Saint-Sorlin 2 090 m",
      "z": 2090,
      "n": 115,
-     "rmse": 36.5,
-     "bias": 33.1
+     "rmse": 36.7,
+     "bias": 33.3
     },
     {
      "id": "73013002",
@@ -354,31 +354,31 @@
      "z": 1633,
      "n": 258,
      "rmse": 5.1,
-     "bias": -2.6
+     "bias": -2.5
     },
     {
      "id": "73307400",
      "name": "Valmeinier",
      "z": 1788,
      "n": 114,
-     "rmse": 12.1,
-     "bias": 6.5
+     "rmse": 12,
+     "bias": 6.7
     },
     {
      "id": "73257005",
      "name": "Val Thorens",
      "z": 2277,
      "n": 258,
-     "rmse": 20.6,
-     "bias": 1.3
+     "rmse": 21,
+     "bias": 0.7
     },
     {
      "id": "73257001",
      "name": "Saint-Martin-de-Belleville",
      "z": 1443,
      "n": 258,
-     "rmse": 4,
-     "bias": -1.1
+     "rmse": 3.9,
+     "bias": -1
     }
    ]
   },
@@ -390,15 +390,15 @@
      "name": "Le Corbier",
      "z": 1585,
      "n": 98,
-     "rmse": 8.6,
-     "bias": -5.6
+     "rmse": 8.5,
+     "bias": -5.4
     },
     {
      "id": "73242003",
      "name": "Saint-Jean-d'Arves",
      "z": 1573,
      "n": 256,
-     "rmse": 14.7,
+     "rmse": 14.8,
      "bias": 8.2
     },
     {
@@ -407,7 +407,7 @@
      "z": 1694,
      "n": 257,
      "rmse": 10.3,
-     "bias": 4
+     "bias": 4.1
     },
     {
      "id": "73280402",
@@ -415,7 +415,7 @@
      "z": 2090,
      "n": 116,
      "rmse": 12.7,
-     "bias": 2.6
+     "bias": 2.5
     },
     {
      "id": "73013002",
@@ -423,7 +423,7 @@
      "z": 1633,
      "n": 257,
      "rmse": 4.9,
-     "bias": 0
+     "bias": 0.1
     },
     {
      "id": "73307400",
@@ -431,15 +431,15 @@
      "z": 1788,
      "n": 116,
      "rmse": 21.2,
-     "bias": 12.2
+     "bias": 12.5
     },
     {
      "id": "73257005",
      "name": "Val Thorens",
      "z": 2277,
      "n": 257,
-     "rmse": 25.6,
-     "bias": -19.5
+     "rmse": 26.2,
+     "bias": -19.9
     },
     {
      "id": "73257001",
@@ -447,7 +447,7 @@
      "z": 1443,
      "n": 257,
      "rmse": 4.1,
-     "bias": 0.9
+     "bias": 1
     }
    ]
   },
@@ -459,15 +459,15 @@
      "name": "Le Corbier",
      "z": 1585,
      "n": 91,
-     "rmse": 14.8,
-     "bias": -9.9
+     "rmse": 14.7,
+     "bias": -9.8
     },
     {
      "id": "73242003",
      "name": "Saint-Jean-d'Arves",
      "z": 1573,
      "n": 257,
-     "rmse": 12.4,
+     "rmse": 12.3,
      "bias": 6.3
     },
     {
@@ -476,22 +476,22 @@
      "z": 1694,
      "n": 257,
      "rmse": 11.8,
-     "bias": -5.4
+     "bias": -5.5
     },
     {
      "id": "73280402",
      "name": "Saint-Sorlin 2 090 m",
      "z": 2090,
      "n": 106,
-     "rmse": 24.9,
-     "bias": -19.1
+     "rmse": 25.1,
+     "bias": -19.4
     },
     {
      "id": "73013002",
      "name": "Albiez-Montrond",
      "z": 1633,
      "n": 254,
-     "rmse": 5.9,
+     "rmse": 6,
      "bias": 0
     },
     {
@@ -499,8 +499,8 @@
      "name": "Valmeinier",
      "z": 1788,
      "n": 102,
-     "rmse": 18.9,
-     "bias": 11
+     "rmse": 18.7,
+     "bias": 10.9
     },
     {
      "id": "73257005",
@@ -508,14 +508,14 @@
      "z": 2277,
      "n": 257,
      "rmse": 17.5,
-     "bias": -0.7
+     "bias": -1.2
     },
     {
      "id": "73257001",
      "name": "Saint-Martin-de-Belleville",
      "z": 1443,
      "n": 253,
-     "rmse": 7.7,
+     "rmse": 7.6,
      "bias": 1.8
     }
    ]
@@ -527,23 +527,23 @@
      "id": "73242003",
      "name": "Saint-Jean-d'Arves",
      "z": 1573,
-     "n": 56,
-     "rmse": 1.8,
-     "bias": 0.4
+     "n": 57,
+     "rmse": 2.4,
+     "bias": 0.3
     },
     {
      "id": "73280001",
      "name": "Saint-Sorlin-d'Arves",
      "z": 1694,
-     "n": 56,
-     "rmse": 2.9,
-     "bias": -0.7
+     "n": 57,
+     "rmse": 3.5,
+     "bias": -0.9
     },
     {
      "id": "73013002",
      "name": "Albiez-Montrond",
      "z": 1633,
-     "n": 55,
+     "n": 56,
      "rmse": 2,
      "bias": 0.5
     },
@@ -551,17 +551,17 @@
      "id": "73257005",
      "name": "Val Thorens",
      "z": 2277,
-     "n": 55,
-     "rmse": 8.9,
-     "bias": 2
+     "n": 56,
+     "rmse": 10,
+     "bias": 2.5
     },
     {
      "id": "73257001",
      "name": "Saint-Martin-de-Belleville",
      "z": 1443,
-     "n": 56,
-     "rmse": 2,
-     "bias": -0.4
+     "n": 57,
+     "rmse": 2.2,
+     "bias": -0.5
     }
    ]
   }
