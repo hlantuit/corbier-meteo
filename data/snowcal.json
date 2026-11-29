@@ -1,5 +1,5 @@
 {
- "generated": "2026-11-29T02:29:44.095Z",
+ "generated": "2026-11-29T10:45:07.209Z",
  "used": true,
  "verdict": "calibrated constants beat the hand-set ones out of sample",
  "params": {
@@ -122,7 +122,7 @@
   },
   {
    "winter": "2026-27",
-   "observations": 283,
+   "observations": 288,
    "stations": 5
   }
  ],
@@ -130,7 +130,7 @@
   "rmseCm": {
    "free": {
     "default": 22,
-    "calibrated": 16.4
+    "calibrated": 16.3
    },
    "live": {
     "default": 11.9,
@@ -143,7 +143,7 @@
     "n": 1027,
     "free": {
      "default": 21.4,
-     "calibrated": 12.6
+     "calibrated": 12.5
     },
     "live": {
      "default": 10.4,
@@ -155,9 +155,9 @@
      "grad": 0,
      "ddfW": 0.1,
      "ddfS": 4.625,
-     "twMid": -0.375,
+     "twMid": -0.344,
      "tauCold": 180,
-     "rhoCold": 372.5
+     "rhoCold": 375
     }
    },
    {
@@ -165,7 +165,7 @@
     "n": 1625,
     "free": {
      "default": 19,
-     "calibrated": 21.5
+     "calibrated": 21.3
     },
     "live": {
      "default": 11.8,
@@ -174,11 +174,11 @@
     "params": {
      "k": 1.15,
      "dT": 0,
-     "grad": 0.138,
+     "grad": 0.125,
      "ddfW": 0.188,
-     "ddfS": 6,
+     "ddfS": 5.875,
      "twMid": -0.156,
-     "tauCold": 123.75,
+     "tauCold": 127.5,
      "rhoCold": 372.5
     }
    },
@@ -228,14 +228,14 @@
    },
    {
     "winter": "2026-27",
-    "n": 283,
+    "n": 288,
     "free": {
-     "default": 3.6,
-     "calibrated": 3.7
+     "default": 3.7,
+     "calibrated": 3.9
     },
     "live": {
-     "default": 3.1,
-     "calibrated": 3.1
+     "default": 3.4,
+     "calibrated": 3.3
     },
     "params": {
      "k": 1.063,
@@ -527,23 +527,23 @@
      "id": "73242003",
      "name": "Saint-Jean-d'Arves",
      "z": 1573,
-     "n": 57,
-     "rmse": 2.4,
-     "bias": 0.3
+     "n": 58,
+     "rmse": 2.6,
+     "bias": 0.1
     },
     {
      "id": "73280001",
      "name": "Saint-Sorlin-d'Arves",
      "z": 1694,
-     "n": 57,
-     "rmse": 3.5,
-     "bias": -0.9
+     "n": 58,
+     "rmse": 3.8,
+     "bias": -1.1
     },
     {
      "id": "73013002",
      "name": "Albiez-Montrond",
      "z": 1633,
-     "n": 56,
+     "n": 57,
      "rmse": 2,
      "bias": 0.5
     },
@@ -551,17 +551,17 @@
      "id": "73257005",
      "name": "Val Thorens",
      "z": 2277,
-     "n": 56,
-     "rmse": 10,
-     "bias": 2.5
+     "n": 57,
+     "rmse": 10.5,
+     "bias": 2.9
     },
     {
      "id": "73257001",
      "name": "Saint-Martin-de-Belleville",
      "z": 1443,
-     "n": 57,
-     "rmse": 2.2,
-     "bias": -0.5
+     "n": 58,
+     "rmse": 2.4,
+     "bias": -0.6
     }
    ]
   }
