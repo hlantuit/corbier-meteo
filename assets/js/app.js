@@ -687,7 +687,16 @@ window.addEventListener('resize', () => requestAnimationFrame(fitHero));
 function paintDay() {
   const depth = S.snowMode === 'depth'; const w = S.days[S.day];
   document.querySelectorAll('#tl-control .day').forEach(b => b.setAttribute('aria-pressed', String(+b.dataset.d === S.day)));
-  const sel = document.querySelector(`#tl-control .day[data-d="${S.day}"]`); if (sel) sel.scrollIntoView({ block: 'nearest', inline: 'nearest' });
+  // bring the selected day into view inside the strip only: scrollIntoView would also scroll the page
+  // (on a phone the strip sits below the first screen, and the page jumped to the map on load)
+  const sel = document.querySelector(`#tl-control .day[data-d="${S.day}"]`);
+  if (sel) {
+    let sc = sel.parentElement; while (sc && sc !== document.body && sc.scrollWidth <= sc.clientWidth) sc = sc.parentElement;
+    if (sc && sc !== document.body) {
+      const a = sel.getBoundingClientRect(), r = sc.getBoundingClientRect();
+      if (a.left < r.left) sc.scrollLeft -= r.left - a.left + 8; else if (a.right > r.right) sc.scrollLeft += a.right - r.right + 8;
+    }
+  }
   const prof = depth ? depthProfile(S.day) : freshProfile(S.day, S.cumul);
   if (depth) S.map.setSnowDepth(prof, S.pack.grid(S.day)); else S.map.setFreshSnow(prof);
   const hi = fmt(atZ(prof, TZ), 0), lo = fmt(atZ(prof, BZ), 0);
