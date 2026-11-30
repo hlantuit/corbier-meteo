@@ -650,6 +650,7 @@ function syncMap() {
     tools.querySelector('.play').innerHTML = PAUSE_ICON; paintDay();
   };
   // values for the strip
+  const wx = S.days.map(dayWeather);
   const vals = S.days.map(w => {
     const prof = depth ? depthProfile(w.d) : freshProfile(w.d, S.cumul);
     return { hi: atZ(prof, TZ), lo: atZ(prof, BZ) };
@@ -657,8 +658,9 @@ function syncMap() {
   const scale = Math.max(depth ? 100 : S.cumul ? 30 : 20, ...vals.map(v => v.hi));
   ctl.innerHTML = `<div class="days" role="group" aria-label="${fr() ? 'Jours' : 'Days'}">${S.days.map((w, i) => {
     const v = vals[i]; const tr = w.d >= TREND_FROM;
-    return `<button type="button" class="day${tr ? ' trend' : ''}${w.d === TREND_FROM ? ' first-trend' : ''}" data-d="${w.d}" data-trend="${fr() ? 'tendance' : 'trend'}" aria-pressed="${w.d === S.day}" title="${dayName(w, true)}">
-      <span class="dw">${wd(w)}</span><span class="dn">${dn(w)}</span>
+    const k = wx[i];
+    return `<button type="button" class="day${tr ? ' trend' : ''}${w.d === TREND_FROM ? ' first-trend' : ''}" data-d="${w.d}" data-trend="${fr() ? 'tendance' : 'trend'}" aria-pressed="${w.d === S.day}" title="${dayName(w, true)}${k ? ` · ${WX_NAME[getLang()][k]}` : ''}">
+      <span class="dw">${wd(w)}</span><span class="dn">${dn(w)}</span>${k ? `<svg class="wx" viewBox="0 0 16 16" aria-hidden="true">${WX_ICON[k]}</svg>` : '<span class="wx"></span>'}
       <span class="bar"><i style="--h:${Math.min(100, (v.hi / scale) * 100).toFixed(0)}%"></i></span>
       <span class="hi${v.hi < 0.5 ? ' zero' : ''}">${cm0(v.hi)}</span><span class="lo">${cm0(v.lo)}</span></button>`;
   }).join('')}</div>`;
@@ -679,6 +681,35 @@ function syncMap() {
       : `<div class="snow-classes">${SNOW_CLASSES.map(([lo, c], i) => `<span><i style="background:${c}"></i>${i < SNOW_CLASSES.length - 1 ? lo : `${lo}+`}</span>`).join('')}<em>cm</em></div>`)
     + `${note ? `<div class="ramp-labels" style="margin:6px 8px 4px;display:block;line-height:1.35">${note}</div>` : ''}`;
 }
+// Weather of a forecast day, at the village, from the blended forecast: precipitation decides snow / rain / mixed,
+// otherwise the daytime (09–17 h) cloud cover decides sun / sun and cloud / cloud. Drawn as a small line icon.
+function dayWeather(w) {
+  const rows = (S.cons[BZ] || []).filter(x => x.n && x.time > w.from && x.time <= w.end);
+  if (!rows.length) return null;
+  const P = rows.reduce((a, x) => a + (x.p || 0), 0), SWE = rows.reduce((a, x) => a + (x.swe || 0), 0);
+  if (P >= 1) { const f = SWE / P; return f >= 0.7 ? 'snow' : f <= 0.3 ? 'rain' : 'mixed'; }
+  const hr = x => +new Intl.DateTimeFormat('en-GB', { hour: '2-digit', hourCycle: 'h23', timeZone: 'Europe/Paris' }).format(new Date(x.time));
+  let day = rows.filter(x => x.cloudLow !== null && hr(x) >= 9 && hr(x) <= 17);
+  if (!day.length) day = rows.filter(x => x.cloudLow !== null);
+  if (!day.length) return null;
+  // total cover from the three layers, assuming random overlap
+  const c = day.reduce((a, x) => a + 100 * (1 - (1 - x.cloudLow / 100) * (1 - x.cloudMid / 100) * (1 - x.cloudHigh / 100)), 0) / day.length;
+  return c < 30 ? 'sun' : c < 70 ? 'part' : 'cloud';
+}
+const WX_NAME = {
+  fr: { sun: 'ensoleillé', part: 'éclaircies', cloud: 'nuageux', snow: 'neige', rain: 'pluie', mixed: 'pluie et neige' },
+  en: { sun: 'sunny', part: 'sunny spells', cloud: 'cloudy', snow: 'snow', rain: 'rain', mixed: 'rain and snow' },
+};
+const CLOUD = 'M4.6 11.2h7.1a2.6 2.6 0 0 0 .2-5.2 3.6 3.6 0 0 0-6.9-.6A2.9 2.9 0 0 0 4.6 11.2z';
+const CLOUD_HI = 'M4.6 9.4h7.1a2.4 2.4 0 0 0 .2-4.8 3.4 3.4 0 0 0-6.5-.6A2.7 2.7 0 0 0 4.6 9.4z';
+const WX_ICON = {
+  sun: '<circle cx="8" cy="8" r="2.7"/><path d="M8 1.6v1.6M8 12.8v1.6M1.6 8h1.6M12.8 8h1.6M3.5 3.5l1.1 1.1M11.4 11.4l1.1 1.1M3.5 12.5l1.1-1.1M11.4 4.6l1.1-1.1"/>',
+  part: '<path d="M6.2 4.3a2.4 2.4 0 0 1 3.5 1.1M5.8 1.9v1M2.5 5.3h1M3.4 2.8l.7.7"/><path d="' + CLOUD + '"/>',
+  cloud: '<path d="' + CLOUD + '"/>',
+  snow: '<path d="' + CLOUD_HI + '"/><path d="M5.5 12v.01M8 13.5v.01M10.5 12v.01M6.7 14.8v.01M9.3 14.8v.01" stroke-width="1.9"/>',
+  rain: '<path d="' + CLOUD_HI + '"/><path d="M5.6 11.6l-.7 1.8M8.2 11.6l-.7 1.8M10.8 11.6l-.7 1.8"/>',
+  mixed: '<path d="' + CLOUD_HI + '"/><path d="M5.6 11.6l-.7 1.8M10.8 11.6l-.7 1.8"/><path d="M8 13v.01" stroke-width="1.9"/>',
+};
 // Paint the selected day on the map and in the read-out
 // Keep the map above the docked day strip, and the hero within the first screen under the bulletin
 function fitHero() {
