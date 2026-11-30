@@ -179,6 +179,7 @@ function renderNow() {
 }
 
 // Resort report (baked hourly from le-corbier.com): avalanche danger and the resort's own snow depths
+const AVA_URL = 'https://meteofrance.com/meteo-montagne/alpes-du-nord/risques-avalanche';
 const RISK_NAME = { fr: ['', 'faible', 'limité', 'marqué', 'fort', 'très fort'], en: ['', 'low', 'moderate', 'considerable', 'high', 'very high'] };
 function renderResort() {
   const R = S.resort, box = $('resort'); if (!box) return;
@@ -193,8 +194,10 @@ function renderResort() {
   // the run count of the le-corbier.com feed is Le Corbier's own: shown on Le Corbier's page only
   const P = SITE.id === 'corbier' ? Object.values(R.pistes || {}) : []; const open = P.reduce((a, p) => a + p.open, 0), tot = P.reduce((a, p) => a + p.total, 0);
   $('resort-t2').textContent = [SITE.id === 'corbier' ? (fr() ? 'Bulletin Météo-France (Maurienne), relayé par la station' : 'Météo-France bulletin (Maurienne), via the resort') : (fr() ? 'Bulletin avalanche Météo-France, massif de la Maurienne' : 'Météo-France avalanche bulletin, Maurienne massif'), tot ? (fr() ? `${open}/${tot} pistes ouvertes` : `${open}/${tot} runs open`) : ''].filter(Boolean).join(' · ');
-  box.href = SITE.resortPage[getLang()];
-  box.title = fr() ? 'Relevé déclaré par la station (le-corbier.com) ; risque issu du bulletin avalanche Météo-France (BERA)' : 'Report declared by the resort (le-corbier.com); danger from the Météo-France avalanche bulletin (BERA)';
+  // the card opens the source itself: Météo-France's avalanche bulletins (BERA), issued daily at 16 h for the next
+  // day; Maurienne is picked on its map (no direct link per massif). Suggested by the resort's ski patrol, Dec 2026.
+  box.href = AVA_URL;
+  box.title = fr() ? 'Bulletin d’estimation du risque d’avalanche (BERA) de Météo-France, publié chaque jour à 16 h pour le lendemain : choisir « Maurienne » sur la carte' : 'Météo-France avalanche bulletin (BERA), issued daily at 4 pm for the next day: pick “Maurienne” on the map';
   box.hidden = false; fitHero();
 }
 

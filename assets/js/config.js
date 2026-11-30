@@ -19,7 +19,7 @@ const RESORTS = {
       { z: 2430, fr: "L'Ouillon", en: "L'Ouillon" },
     ],
     map: { center: [6.2520, 45.2440], zoom: 12.7 },
-    resortPage: { fr: 'https://www.le-corbier.com/ouverture-des-pistes/', en: 'https://www.le-corbier.com/en/slope-snow-information/' },
+    resortPage: { fr: 'https://www.le-corbier.com/ouverture-enneigement-pistes/', en: 'https://www.le-corbier.com/en/slope-snow-information/' },
     camsPage: null,
     dataDir: '', // baked files of this resort: data/<dataDir>climate.json, bulletin.json
   },
