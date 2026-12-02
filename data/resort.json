@@ -1,5 +1,5 @@
 {
- "fetched": "2026-12-02T07:13:33.388Z",
+ "fetched": "2026-12-02T08:13:23.211Z",
  "source": "https://www.le-corbier.com/en/slope-snow-information/",
  "stations": [
   {
@@ -31,7 +31,7 @@
    "total": 12
   },
   "blue": {
-   "open": 1,
+   "open": 0,
    "total": 16
   },
   "red": {
@@ -45,15 +45,15 @@
  },
  "lifts": {
   "chairlift": {
-   "open": 1,
+   "open": 0,
    "total": 7
   },
   "draglift": {
-   "open": 1,
+   "open": 0,
    "total": 10
   },
   "carpet": {
-   "open": 1,
+   "open": 0,
    "total": 10
   }
  },
