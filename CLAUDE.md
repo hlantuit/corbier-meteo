@@ -257,3 +257,14 @@ hides a place's pill if ever needed. Live webcam card opens in live mode on load
   34 % cloud — treat with care); it could validate the modelled snow line on clear days.
 - More Sybelles webcams (La Toussuire, Saint-Sorlin, Saint-Jean, Les Bottières, Saint-Colomban) if Skaping or the
   resorts publish them.
+
+## Sentinel-2 validation of the snowpack model (Dec 2026)
+- `scripts/s2_snow_archive.py` -> `data/snow/s2-archive.json`: snow-covered share of open ground per 100 m band x slope
+  (15/30/45) x aspect (8) on every clear S2 pass since Nov 2022 (150 of 167 passes). Resumable cache in `.s2cache/` (gitignored).
+- `node scripts/validate-s2.mjs` -> `data/snow/s2-validation.json` (7 s): current model, free run, cover = tanh(h/10 cm).
+  Result: RMSE 20 points; near the snow line sunny 37 % obs vs 45 % model, shady 74 % obs vs 57 % model
+  (the model shows less than half the sunny/shady contrast).
+- A solar melt term (enhanced temperature index, Pellicciotti 2005) calibrated on S2 + stations did NOT beat the current
+  model out of sample (S2 18.0 vs 18.7 points, station free run 19.1 vs 13.7 cm). Parked on local branch
+  `solar-melt-experiment` (not pushed). Untested next idea: terrain (ridge) shading. Joint calibration runs >30 min:
+  run it detached (Start-Process) or on Albedo.

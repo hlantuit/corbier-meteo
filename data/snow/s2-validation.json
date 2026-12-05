@@ -1,0 +1,95 @@
+{
+ "generated": "2026-12-05T23:00:28.864Z",
+ "model": "assets/js/snowpack.js with data/snowcal.json constants, free run (no re-anchoring on stations)",
+ "params": {
+  "k": 1.075,
+  "dT": 0.125,
+  "grad": 0,
+  "ddfW": 0.1,
+  "ddfS": 4.875,
+  "twMid": -0.156,
+  "tauCold": 180,
+  "rhoCold": 345
+ },
+ "coverFromDepth": "tanh(h / 10 cm)",
+ "observations": "data/snow/s2-archive.json: 150 Sentinel-2 passes, open ground, cells of at least 50 clear pixels",
+ "all": {
+  "cellValues": 74899,
+  "rmsePct": 20.2,
+  "biasPct": -1.2,
+  "nearSnowLine": {
+   "sunnyObs": 37.2,
+   "sunnyModel": 44.6,
+   "shadyObs": 74,
+   "shadyModel": 57.4
+  }
+ },
+ "winters": [
+  {
+   "winter": "2022-23",
+   "scenes": 27,
+   "cellValues": 13746,
+   "rmsePct": 20.3,
+   "biasPct": -4.4,
+   "nearSnowLine": {
+    "sunnyObs": 41.3,
+    "sunnyModel": 39.1,
+    "shadyObs": 82.4,
+    "shadyModel": 54.1
+   }
+  },
+  {
+   "winter": "2023-24",
+   "scenes": 25,
+   "cellValues": 12325,
+   "rmsePct": 17.2,
+   "biasPct": 0.1,
+   "nearSnowLine": {
+    "sunnyObs": 39.6,
+    "sunnyModel": 50.4,
+    "shadyObs": 76.5,
+    "shadyModel": 66
+   }
+  },
+  {
+   "winter": "2024-25",
+   "scenes": 38,
+   "cellValues": 19214,
+   "rmsePct": 21.1,
+   "biasPct": 0.8,
+   "nearSnowLine": {
+    "sunnyObs": 34.9,
+    "sunnyModel": 50.4,
+    "shadyObs": 74.5,
+    "shadyModel": 63.9
+   }
+  },
+  {
+   "winter": "2025-26",
+   "scenes": 46,
+   "cellValues": 23261,
+   "rmsePct": 22.3,
+   "biasPct": -1.4,
+   "nearSnowLine": {
+    "sunnyObs": 37.1,
+    "sunnyModel": 42.9,
+    "shadyObs": 72.4,
+    "shadyModel": 52.6
+   }
+  },
+  {
+   "winter": "2026-27",
+   "scenes": 13,
+   "cellValues": 6353,
+   "rmsePct": 12.5,
+   "biasPct": -2.6,
+   "nearSnowLine": {
+    "sunnyObs": 30.7,
+    "sunnyModel": 31.5,
+    "shadyObs": 59.3,
+    "shadyModel": 44.8
+   }
+  }
+ ],
+ "note": "rmsePct, biasPct: snow-covered share of band x slope x aspect cells, percentage points (bias > 0: model too snowy). nearSnowLine: mean share (%) of sunny (SE-S-SW) and shady (NW-N-NE) cells in bands whose observed mean is 10-90 %."
+}
