@@ -253,7 +253,7 @@ export function createMap(container, { onReady } = {}) {
         { id: 'lifts-casing', type: 'line', source: 'lifts', paint: { 'line-color': 'rgba(3,6,12,.85)', 'line-width': ['interpolate', ['linear'], ['zoom'], 12, 2.5, 16, 5] } },
         { id: 'lifts', type: 'line', source: 'lifts', paint: { 'line-color': '#ffffff', 'line-width': ['interpolate', ['linear'], ['zoom'], 12, 1, 16, 2] } },
         { id: 'buildings', type: 'fill-extrusion', source: 'buildings', minzoom: 12, paint: {
-          'fill-extrusion-color': ['interpolate', ['linear'], ['get', 'h'], 3, '#c9d6ea', 20, '#e9f0fb', 45, '#ffffff'],
+          'fill-extrusion-color': ['interpolate', ['linear'], ['get', 'h'], 3, '#6b6359', 20, '#82786b', 45, '#978c7e'],
           'fill-extrusion-height': ['coalesce', ['get', 'h'], 6], 'fill-extrusion-base': 0, 'fill-extrusion-opacity': 0.92, 'fill-extrusion-vertical-gradient': true } },
       ],
       sky: { 'sky-color': '#0a1430', 'horizon-color': '#24375c', 'fog-color': '#0b1220', 'sky-horizon-blend': 0.6, 'horizon-fog-blend': 0.5, 'fog-ground-blend': 0.75, 'atmosphere-blend': ['interpolate', ['linear'], ['zoom'], 0, 1, 12, 0] },
