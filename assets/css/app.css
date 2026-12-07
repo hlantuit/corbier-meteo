@@ -71,6 +71,10 @@ a:hover { text-decoration: underline; text-underline-offset: 3px; }
 .lang button[aria-pressed="true"] { background: var(--ink); color: #071020; }
 .lang button:focus-visible, .chip:focus-visible, .btn:focus-visible, .site-switch select:focus-visible { outline: 2px solid var(--glacier); outline-offset: 2px; }
 /* resort switch: a native drop-down dressed as the language pill (stays compact with four resorts) */
+.xsite { flex: none; padding: 6px 12px; border: 1px solid rgba(127, 212, 255, .28); border-radius: 999px; font-size: 12px; font-weight: 700; color: var(--ink-2); white-space: nowrap; text-decoration: none; }
+.xsite::after { content: ' ↗'; color: var(--ink-3); }
+.xsite:hover { color: var(--ink); background: rgba(127, 212, 255, .12); }
+.xsite:focus-visible { outline: 2px solid var(--glacier); outline-offset: 2px; }
 .site-switch { position: relative; display: flex; flex: none; }
 .site-switch select { appearance: none; -webkit-appearance: none; font: inherit; font-size: 12px; font-weight: 700; letter-spacing: .02em;
   color: var(--ink); background: rgba(127, 212, 255, .10); border: 1px solid rgba(127, 212, 255, .40); border-radius: 999px;
@@ -320,7 +324,8 @@ footer p { margin: 0 0 8px; }
 @media (max-width: 760px) {
   .brand .sub { display: none; }
   .nav { display: none; }
-  .site-switch { margin-left: auto; }
+  .xsite { margin-left: auto; padding: 6px 10px; }
+  .site-switch { margin-left: 0; }
   .site-switch select { padding: 6px 26px 6px 11px; }
   .topbar { gap: 10px; }
   .hero { height: auto; min-height: 0; display: flex; flex-direction: column; }
