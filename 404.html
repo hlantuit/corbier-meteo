@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Le Corbier — neige & météo — déplacé / moved</title>
+<link rel="canonical" href="https://hlantuit.github.io/alps-snow/le-corbier/">
+<script>
+// Moved to alps-snow. Keep the village (?site=), the language chosen on the old site and the view (#hash; the runs
+// app forwards old #/piste/<id> links to the run's page).
+(function () {
+  var SITES = {"corbier": "le-corbier/", "toussuire": "la-toussuire/", "saint-sorlin": "saint-sorlin-d-arves/", "saint-jean": "saint-jean-d-arves/"}, path = "le-corbier/";
+  try { var s = new URLSearchParams(location.search).get('site'); if (s && SITES[s]) path = SITES[s]; } catch (e) {}
+  var lang = null;
+  try { lang = localStorage.getItem("corbier.lang") || localStorage.getItem('alps-snow.lang'); } catch (e) {}
+  location.replace("https://hlantuit.github.io/alps-snow/" + (lang === 'en' ? 'en/' : '') + path + location.hash);
+})();
+</script>
+<meta http-equiv="refresh" content="0; url=https://hlantuit.github.io/alps-snow/le-corbier/">
+<style>body{background:#0b1220;color:#dbe4f0;font:16px/1.5 system-ui,sans-serif;margin:3rem auto;max-width:36rem;padding:0 1rem}a{color:#7cc4ff}</style>
+</head>
+<body>
+<p>Ce site a déménagé : <a href="https://hlantuit.github.io/alps-snow/le-corbier/">https://hlantuit.github.io/alps-snow/le-corbier/</a></p>
+<p>This site has moved: <a href="https://hlantuit.github.io/alps-snow/le-corbier/">https://hlantuit.github.io/alps-snow/le-corbier/</a></p>
+</body>
+</html>

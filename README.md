@@ -1,3 +1,5 @@
+> **Moved.** This site is now part of [alps-snow](https://hlantuit.github.io/alps-snow/) (https://hlantuit.github.io/alps-snow/le-corbier/); this repository only redirects there and is no longer updated. The code and data carry on in https://github.com/hlantuit/alps-snow.
+
 # Le Corbier — neige & météo
 
 A snow and weather observatory for **Le Corbier (Les Sybelles, Savoie)**, published as a static site on GitHub Pages. French by default, with an English toggle.

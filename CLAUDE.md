@@ -1,3 +1,5 @@
+> **Moved.** This site is now part of [alps-snow](https://hlantuit.github.io/alps-snow/) (https://hlantuit.github.io/alps-snow/le-corbier/); this repository only redirects there and is no longer updated. The code and data carry on in https://github.com/hlantuit/alps-snow.
+
 # CLAUDE.md — Le Corbier snow & weather observatory
 
 Read this first. It is the full hand-over of the project; the code comments say the rest.
